@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Lords AI Observer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --red: #C0392B;
+    --red-bright: #E74C3C;
+    --gold: #D4AC0D;
+    --dark: #080B12;
+    --dark2: #0D1220;
+    --dark3: #111827;
+    --border: #1E2D4A;
+    --text: #C8D8F0;
+    --muted: #5A7090;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(192,57,43,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192,57,43,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    top: -150px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(192,57,43,0.15) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 480px; margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* HEADER */
+  .header { text-align: center; padding: 52px 0 36px; }
+  .crown {
+    font-size: 56px; display: block; margin-bottom: 14px;
+    filter: drop-shadow(0 0 24px rgba(212,172,13,0.6));
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: 30px; font-weight: 900;
+    color: #fff; letter-spacing: 3px; line-height: 1.2;
+    text-shadow: 0 0 40px rgba(192,57,43,0.7);
+  }
+  .title span { color: var(--red-bright); }
+  .subtitle {
+    margin-top: 10px; font-size: 13px;
+    color: var(--muted); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+  .divider span { color: var(--gold); font-size: 18px; }
+
+  /* FEATURE CARDS */
+  .features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .feat {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .feat:hover { border-color: var(--red); }
+  .feat-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .feat-text h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px; font-weight: 700;
+    color: #fff; margin-bottom: 4px; letter-spacing: 1px;
+  }
+  .feat-text p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* DOWNLOAD BUTTON */
+  .download-wrap { text-align: center; margin: 36px 0 20px; }
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, var(--red) 0%, #8B1A12 100%);
+    color: #fff; text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 17px; font-weight: 700; letter-spacing: 2px;
+    padding: 18px 36px; border-radius: 14px;
+    border: 1px solid var(--red-bright);
+    box-shadow: 0 0 30px rgba(192,57,43,0.4), 0 4px 20px rgba(0,0,0,0.5);
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-download:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 15px rgba(192,57,43,0.3);
+  }
+  .btn-download .dl-icon { font-size: 22px; }
+  .dl-note {
+    font-size: 12px; color: var(--muted);
+    margin-top: 12px; letter-spacing: 1px;
+  }
+
+  /* STEPS */
+  .steps-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px; text-align: center;
+  }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    position: relative; padding-bottom: 24px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--dark3); border: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700;
+    color: var(--red-bright); flex-shrink: 0;
+  }
+  .step-line {
+    width: 2px; flex: 1; margin-top: 6px;
+    background: linear-gradient(180deg, var(--red-bright), transparent);
+    min-height: 20px;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-body { padding-top: 6px; }
+  .step-body h4 {
+    font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 3px;
+  }
+  .step-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .step-body a { color: var(--red-bright); text-decoration: none; }
+
+  /* API KEY CALLOUT */
+  .api-box {
+    background: linear-gradient(135deg, #0A1A0A, #0D1220);
+    border: 1px solid #1E4A1E;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 28px 0;
+  }
+  .api-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px; color: #4CAF50;
+    margin-bottom: 8px; letter-spacing: 1px;
+  }
+  .api-box p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .api-box a { color: #66BB6A; font-weight: 600; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; margin-top: 48px;
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 1px; line-height: 1.8;
+  }
+  .footer .sword { font-size: 20px; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="crown">👑</span>
+    <h1 class="title">LORDS AI<br><span>OBSERVER</span></h1>
+    <p class="subtitle">Real-Time AI Coach for Lords Mobile</p>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="divider"><span>⚔</span></div>
+  <div class="features">
+    <div class="feat">
+      <div class="feat-icon">📸</div>
+      <div class="feat-text">
+        <h3>Watches Your Screen</h3>
+        <p>Captures your Lords Mobile gameplay in real-time while you play — no manual screenshots needed.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">⚔️</div>
+      <div class="feat-text">
+        <h3>Floating Bubble</h3>
+        <p>A draggable ⚔️ button floats over your game. Tap it anytime to open the AI chat without leaving Lords.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🧠</div>
+      <div class="feat-text">
+        <h3>Claude AI Coach</h3>
+        <p>Powered by Anthropic's Claude. Analyzes your rallies, troops, research, map position, and more.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📈</div>
+      <div class="feat-text">
+        <h3>Learns Your Game</h3>
+        <p>Remembers everything it observes in a session to give smarter, more personalized advice over time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="divider"><span>⚔</span></div>
+  <div class="download-wrap">
+    <a class="btn-download" href="LordsAIObserver.apk" download>
+      <span class="dl-icon">⬇️</span>
+      DOWNLOAD APK
+    </a>
+    <p class="dl-note">Android 10+ · ~3MB · Free</p>
+  </div>
+
+  <!-- SETUP STEPS -->
+  <div class="divider"><span>⚔</span></div>
+  <p class="steps-title">⚙ Setup in 4 Steps</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <h4>Download the APK above</h4>
+        <p>Tap the button, let it download to your phone.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <h4>Allow unknown sources</h4>
+        <p>When prompted, tap <strong style="color:#fff">Settings → Allow from this source</strong>. This is normal for apps outside the Play Store.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <h4>Enter your API key</h4>
+        <p>The app will ask once. Get your free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> → sign up → API Keys → Create Key.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <h4>Start &amp; play</h4>
+        <p>Tap <strong style="color:#fff">START</strong>, grant screen + overlay permissions, open Lords Mobile. The ⚔️ bubble appears — you're live.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- API KEY INFO BOX -->
+  <div class="api-box">
+    <h3>🔑 About the API Key</h3>
+    <p>
+      The app uses Anthropic's Claude AI to analyze your screen. You need a free API key from
+      <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.
+      New accounts get free credits — more than enough to run this app daily.
+      Your key is stored only on your phone.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="sword">⚔️</span>
+    Lords AI Observer · Built for Silas<br>
+    For Android · Powered by Claude AI
+  </div>
+
+</div>
+</body>
+</html>

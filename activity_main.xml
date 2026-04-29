@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#080B12"
+    android:gravity="center"
+    android:padding="32dp">
+
+    <!-- Logo / Header -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="⚔️ Lords AI Observer"
+        android:textColor="#C0392B"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingTop="40dp"
+        android:paddingBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Real-time AI coach for Lords Mobile"
+        android:textColor="#8899BB"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:paddingBottom="40dp" />
+
+    <!-- API Key Section -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Anthropic API Key"
+        android:textColor="#AABBDD"
+        android:textSize="13sp"
+        android:paddingBottom="8dp" />
+
+    <EditText
+        android:id="@+id/etApiKey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="sk-ant-..."
+        android:textColorHint="#445566"
+        android:textColor="#FFFFFF"
+        android:inputType="textPassword"
+        android:background="@drawable/input_bg"
+        android:padding="16dp"
+        android:textSize="14sp"
+        android:fontFamily="monospace"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Get yours free at console.anthropic.com"
+        android:textColor="#556677"
+        android:textSize="12sp"
+        android:paddingBottom="32dp" />
+
+    <!-- How it works -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/card_bg"
+        android:padding="16dp"
+        android:layout_marginBottom="32dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="How it works"
+            android:textColor="#C0392B"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:paddingBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1️⃣  Tap START — grant screen + overlay permissions\n2️⃣  Open Lords Mobile — AI watches in background\n3️⃣  Tap the floating ⚔️ bubble anytime to chat\n4️⃣  Ask anything — AI sees your current screen"
+            android:textColor="#99AABB"
+            android:textSize="13sp"
+            android:lineSpacingMultiplier="1.6" />
+    </LinearLayout>
+
+    <!-- Buttons -->
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="▶  START AI OBSERVER"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:background="@drawable/btn_primary"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnStop"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="⏹  STOP"
+        android:textColor="#AABBDD"
+        android:textSize="15sp"
+        android:background="@drawable/btn_secondary"
+        android:enabled="false"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Status -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status: Stopped 🔴"
+        android:textColor="#667788"
+        android:textSize="13sp"
+        android:gravity="center" />
+
+</LinearLayout>
